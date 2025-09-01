@@ -1,0 +1,56 @@
+<div class="h-full flex flex-col">
+  <!-- Tabs -->
+  <div class="flex-shrink-0 flex border-b border-shade-light-gray">
+    <button (click)="selectTab('chats')" [class]="'w-1/2 py-3 text-center font-semibold transition-colors ' + (activeTab() === 'chats' ? 'text-shade-accent border-b-2 border-shade-accent' : 'text-shade-text-secondary hover:bg-shade-gray')">
+      CHATS
+    </button>
+    <button (click)="selectTab('users')" [class]="'w-1/2 py-3 text-center font-semibold transition-colors ' + (activeTab() === 'users' ? 'text-shade-accent border-b-2 border-shade-accent' : 'text-shade-text-secondary hover:bg-shade-gray')">
+      USERS
+    </button>
+  </div>
+
+  <div class="flex-grow overflow-y-auto">
+    @if (activeTab() === 'chats') {
+      <!-- Chat List -->
+      <ul class="divide-y divide-shade-light-gray">
+        @for(chat of chats(); track chat.chatId) {
+          <li [routerLink]="['/app/chat', chat.partner.uid]" class="flex items-center p-4 hover:bg-shade-gray cursor-pointer transition-colors">
+            <img class="h-12 w-12 rounded-full object-cover mr-4" [src]="chat.partner.photoURL" [alt]="chat.partner.displayName + ' avatar'">
+            <div class="flex-1 overflow-hidden">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold text-shade-text">{{ chat.partner.displayName }}</h3>
+                <span class="text-xs text-shade-text-secondary flex-shrink-0 ml-2">{{ chat.lastTimestamp?.toDate() | date:'shortTime' }}</span>
+              </div>
+              <div class="flex justify-between items-start mt-1">
+                <p class="text-sm text-shade-text-secondary truncate pr-4">{{ chat.lastMessage }}</p>
+              </div>
+            </div>
+          </li>
+        } @empty {
+          <div class="text-center p-8 text-shade-text-secondary">
+              <p>No active chats.</p>
+              <p class="text-sm">Start a conversation from the Users tab.</p>
+          </div>
+        }
+      </ul>
+    } @else {
+      <!-- User List -->
+      <ul class="divide-y divide-shade-light-gray">
+        @for(user of users(); track user.uid) {
+          <li [routerLink]="['/app/chat', user.uid]" class="flex items-center p-4 hover:bg-shade-gray cursor-pointer transition-colors">
+            <img class="h-12 w-12 rounded-full object-cover mr-4" [src]="user.photoURL" [alt]="user.displayName + ' avatar'">
+            <div class="flex-1 overflow-hidden">
+              <h3 class="font-semibold text-shade-text">{{ user.displayName }}</h3>
+              <p class="text-sm text-shade-text-secondary truncate pr-4">{{ user.status }}</p>
+            </div>
+          </li>
+        } @empty {
+            <div class="text-center p-8 text-shade-text-secondary">
+                <p>No other users found.</p>
+                <p class="text-sm">Invite friends to join ShadyTalk!</p>
+            </div>
+        }
+      </ul>
+    }
+  </div>
+</div>

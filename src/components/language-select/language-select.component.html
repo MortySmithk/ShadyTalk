@@ -1,0 +1,26 @@
+
+<div class="flex flex-col items-center justify-center h-full bg-shade-gray p-8">
+  <div class="text-center w-full max-w-md">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-shade-accent mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2V4a2 2 0 012-2h8zM7 9H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l4-4h2" />
+    </svg>
+    <h1 class="text-3xl font-bold text-shade-text mb-2">Welcome to ShadyTalk</h1>
+    <p class="text-shade-text-secondary mb-8">Please select your language</p>
+
+    <div class="space-y-2">
+      @for (lang of languages; track lang.code) {
+        <button 
+          (click)="selectLanguage(lang.code)"
+          [class]="'w-full text-left p-3 rounded-lg transition-colors ' + (selectedLanguage() === lang.code ? 'bg-shade-accent text-white' : 'bg-shade-light-gray hover:bg-gray-700')">
+          {{ lang.name }}
+        </button>
+      }
+    </div>
+
+    <button (click)="proceed()" class="mt-12 w-16 h-16 rounded-full bg-shade-accent text-white flex items-center justify-center mx-auto hover:bg-green-600 transition-transform transform hover:scale-110">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </button>
+  </div>
+</div>

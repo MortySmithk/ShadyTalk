@@ -1,0 +1,68 @@
+<div class="flex flex-col h-full bg-shade-gray bg-[url('https://i.pinimg.com/736x/8c/98/99/8c98994518b575bfd8c949e91d20548b.jpg')] bg-center bg-cover">
+  <!-- Chat Header -->
+  <header class="flex-shrink-0 bg-shade-gray h-16 flex items-center px-2 shadow-md z-10">
+    <a routerLink="/app/chats" class="p-2 rounded-full hover:bg-shade-light-gray">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-shade-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+    </a>
+    @if(chatPartner(); as partner) {
+      <img class="h-10 w-10 rounded-full object-cover ml-2 mr-3" [src]="partner.photoURL" [alt]="partner.displayName + ' avatar'">
+      <div>
+        <h2 class="font-semibold text-shade-text">{{ partner.displayName }}</h2>
+        <p class="text-xs text-shade-text-secondary">online</p>
+      </div>
+    }
+  </header>
+
+  <!-- Messages Container -->
+  <main #scrollContainer class="flex-grow overflow-y-auto p-4 space-y-2">
+    @for(msg of messages(); track msg.id) {
+      <div class="flex" [class.justify-end]="msg.senderId === currentUserId" [class.justify-start]="msg.senderId !== currentUserId">
+        <div 
+          class="rounded-lg p-2 max-w-xs md:max-w-md"
+          [class]="msg.senderId === currentUserId ? 'bg-green-900 text-white' : 'bg-shade-light-gray text-shade-text'">
+          
+          @if(msg.imageUrl) {
+            <img [src]="msg.imageUrl" class="rounded-md max-w-full h-auto mb-1" alt="Sent image"/>
+          }
+          @if(msg.text) {
+            <p class="text-sm break-words">{{ msg.text }}</p>
+          }
+
+          <p class="text-xs text-right mt-1 opacity-60">
+            {{ msg.timestamp?.toDate() | date:'shortTime' }}
+          </p>
+        </div>
+      </div>
+    }
+  </main>
+  
+  @if(isUploading()) {
+    <div class="flex-shrink-0 p-2 text-center text-sm text-shade-text-secondary">
+      Uploading image...
+    </div>
+  }
+
+  <!-- Message Input -->
+  <footer class="flex-shrink-0 p-2 bg-shade-gray flex items-center">
+    <button (click)="fileInput.click()" class="p-2 text-shade-text-secondary hover:text-shade-text">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+    </button>
+    <input type="file" #fileInput class="hidden" (change)="onFileSelected($event)" accept="image/*">
+
+    <input 
+      [(ngModel)]="newMessage" 
+      (keyup.enter)="sendMessage()"
+      type="text" 
+      placeholder="Type a message"
+      class="flex-grow bg-shade-light-gray rounded-full py-2 px-4 text-shade-text focus:outline-none focus:ring-2 focus:ring-shade-accent mx-2"
+    />
+    <button class="p-2 text-shade-text-secondary hover:text-shade-text">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
+    </button>
+    <button (click)="sendMessage()" class="p-2 text-shade-accent hover:text-green-400 rounded-full">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </footer>
+</div>

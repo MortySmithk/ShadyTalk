@@ -1,0 +1,66 @@
+
+<div class="h-full bg-shade-dark text-shade-text overflow-y-auto pb-16">
+  <!-- Profile Header -->
+  <div class="flex flex-col items-center p-4 bg-shade-gray">
+    <div class="relative group cursor-pointer">
+        <img class="h-24 w-24 rounded-full object-cover" [src]="user()?.photoURL" alt="My avatar">
+        <div (click)="fileInput.click()" class="absolute inset-0 bg-black bg-opacity-50 rounded-full flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="text-xs text-white mt-1">CHANGE</span>
+        </div>
+        <input type="file" #fileInput class="hidden" (change)="onFileSelected($event)" accept="image/*">
+    </div>
+  </div>
+
+  <form (ngSubmit)="onProfileSave()" class="p-4 space-y-6">
+    <div>
+      <label class="block text-shade-text-secondary text-sm font-bold mb-2" for="displayName">
+        Display Name
+      </label>
+      <input [(ngModel)]="editableDisplayName" name="displayName" class="bg-shade-light-gray shadow appearance-none border-2 border-transparent focus:border-shade-accent rounded w-full py-3 px-4 text-shade-text leading-tight focus:outline-none focus:shadow-outline" id="displayName" type="text" placeholder="John Doe">
+    </div>
+
+    <div>
+      <label class="block text-shade-text-secondary text-sm font-bold mb-2" for="username">
+        Username
+      </label>
+      <div class="flex items-center bg-shade-light-gray rounded">
+          <span class="px-3 text-shade-text-secondary">@</span>
+          <input [(ngModel)]="editableUsername" name="username" class="bg-transparent shadow appearance-none w-full py-3 px-1 text-shade-text leading-tight focus:outline-none" id="username" type="text" placeholder="johndoe">
+      </div>
+    </div>
+    
+    <div>
+        <label class="block text-shade-text-secondary text-sm font-bold mb-2" for="status">
+          Status
+        </label>
+        <input [(ngModel)]="editableStatus" name="status" class="bg-shade-light-gray shadow appearance-none border-2 border-transparent focus:border-shade-accent rounded w-full py-3 px-4 text-shade-text leading-tight focus:outline-none focus:shadow-outline" id="status" type="text" placeholder="Your status message">
+      </div>
+
+    @if(error()) {
+      <p class="text-red-500 text-sm text-center">{{ error() }}</p>
+    }
+    @if(success()) {
+      <p class="text-green-500 text-sm text-center">{{ success() }}</p>
+    }
+
+    <div class="pt-4">
+        <button [disabled]="isSaving()" class="w-full bg-shade-accent hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline disabled:bg-gray-500" type="submit">
+            @if(isSaving()) {
+                <span>Saving...</span>
+              } @else {
+                <span>Save Changes</span>
+              }
+        </button>
+      </div>
+  </form>
+
+  <div class="p-4 mt-4">
+    <button (click)="onLogout()" class="w-full bg-red-800/50 text-red-400 font-bold py-3 px-4 rounded-lg hover:bg-red-800/80 hover:text-red-300 transition-colors">
+      Log Out
+    </button>
+  </div>
+</div>

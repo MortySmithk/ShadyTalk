@@ -1,0 +1,41 @@
+
+<div class="flex flex-col items-center justify-center h-full bg-shade-dark p-6">
+  <div class="w-full max-w-sm">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-shade-text">Complete Your Profile</h1>
+      <p class="text-shade-text-secondary mt-2">Choose a display name and a unique username.</p>
+    </div>
+
+    <form (ngSubmit)="onCreateProfile()" class="bg-shade-gray shadow-md rounded-lg px-8 pt-6 pb-8 mb-4">
+      <div class="mb-4">
+        <label class="block text-shade-text-secondary text-sm font-bold mb-2" for="displayName">
+          Display Name
+        </label>
+        <input [(ngModel)]="displayName" name="displayName" class="bg-shade-light-gray shadow appearance-none border-2 border-transparent focus:border-shade-accent rounded w-full py-3 px-4 text-shade-text leading-tight focus:outline-none focus:shadow-outline" id="displayName" type="text" placeholder="John Doe" required>
+      </div>
+      <div class="mb-6">
+        <label class="block text-shade-text-secondary text-sm font-bold mb-2" for="username">
+          Username
+        </label>
+        <div class="flex items-center bg-shade-light-gray rounded">
+            <span class="px-3 text-shade-text-secondary">@</span>
+            <input [(ngModel)]="username" name="username" class="bg-transparent shadow appearance-none w-full py-3 px-1 text-shade-text leading-tight focus:outline-none" id="username" type="text" placeholder="johndoe" required>
+        </div>
+      </div>
+      
+      @if(error()) {
+        <p class="text-red-500 text-xs italic mb-4">{{ error() }}</p>
+      }
+
+      <div class="flex items-center justify-between">
+        <button [disabled]="authService.isLoading()" class="bg-shade-accent hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg focus:outline-none focus:shadow-outline w-full disabled:bg-gray-500 disabled:cursor-not-allowed" type="submit">
+          @if(authService.isLoading()) {
+            <span>Saving...</span>
+          } @else {
+            <span>Continue to App</span>
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+
+<div class="flex flex-col items-center justify-center h-full bg-shade-dark p-6">
+  <div class="w-full max-w-sm">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-shade-text">Log In to ShadyTalk</h1>
+    </div>
+
+    <form (ngSubmit)="onLogin()" class="bg-shade-gray shadow-md rounded-lg px-8 pt-6 pb-8 mb-4">
+      <div class="mb-4">
+        <label class="block text-shade-text-secondary text-sm font-bold mb-2" for="email">
+          Email Address
+        </label>
+        <input [(ngModel)]="email" name="email" class="bg-shade-light-gray shadow appearance-none border-2 border-transparent focus:border-shade-accent rounded w-full py-3 px-4 text-shade-text leading-tight focus:outline-none focus:shadow-outline" id="email" type="email" placeholder="you@example.com" required>
+      </div>
+      <div class="mb-6">
+        <label class="block text-shade-text-secondary text-sm font-bold mb-2" for="password">
+          Password
+        </label>
+        <input [(ngModel)]="password" name="password" class="bg-shade-light-gray shadow appearance-none border-2 border-transparent focus:border-shade-accent rounded w-full py-3 px-4 text-shade-text leading-tight focus:outline-none focus:shadow-outline" id="password" type="password" placeholder="******************" required>
+      </div>
+      
+      @if(error()) {
+        <p class="text-red-500 text-xs italic mb-4">{{ error() }}</p>
+      }
+
+      <div class="flex items-center justify-between">
+        <button [disabled]="authService.isLoading()" class="bg-shade-accent hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg focus:outline-none focus:shadow-outline w-full disabled:bg-gray-500 disabled:cursor-not-allowed" type="submit">
+          @if(authService.isLoading()) {
+            <span>Loading...</span>
+          } @else {
+            <span>Log In</span>
+          }
+        </button>
+      </div>
+       <p class="text-center text-sm text-shade-text-secondary mt-6">
+        Don't have an account? <a routerLink="/signup" class="font-bold text-shade-accent hover:text-green-400">Sign Up</a>
+      </p>
+    </form>
+  </div>
+</div>

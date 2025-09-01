@@ -1,0 +1,54 @@
+
+<div class="p-4 space-y-6">
+  <!-- My Story -->
+  <div class="flex items-center space-x-4 cursor-pointer">
+    <div class="relative">
+      <img class="h-14 w-14 rounded-full object-cover" [src]="myStory.avatar" alt="My avatar">
+      <div class="absolute bottom-0 right-0 bg-shade-accent rounded-full h-5 w-5 flex items-center justify-center border-2 border-shade-dark">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+      </div>
+    </div>
+    <div>
+      <h3 class="font-semibold text-shade-text">{{ myStory.name }}</h3>
+      <p class="text-sm text-shade-text-secondary">{{ myStory.time }}</p>
+    </div>
+  </div>
+
+  <!-- Recent Updates -->
+  <div>
+    <h4 class="text-sm font-semibold text-shade-text-secondary mb-3">Recent updates</h4>
+    <ul class="space-y-4">
+      @for(story of recentUpdates; track story.name) {
+        <li class="flex items-center space-x-4 cursor-pointer">
+          <div class="p-1 border-2 border-shade-accent rounded-full">
+            <img class="h-12 w-12 rounded-full object-cover" [src]="story.avatar" alt="User avatar">
+          </div>
+          <div>
+            <h3 class="font-semibold text-shade-text">{{ story.name }}</h3>
+            <p class="text-sm text-shade-text-secondary">{{ story.time }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <!-- Viewed Updates -->
+  <div>
+    <h4 class="text-sm font-semibold text-shade-text-secondary mb-3">Viewed updates</h4>
+    <ul class="space-y-4">
+       @for(story of viewedUpdates; track story.name) {
+        <li class="flex items-center space-x-4 cursor-pointer opacity-70">
+          <div class="p-1 border-2 border-shade-text-secondary rounded-full">
+            <img class="h-12 w-12 rounded-full object-cover" [src]="story.avatar" alt="User avatar">
+          </div>
+          <div>
+            <h3 class="font-semibold text-shade-text">{{ story.name }}</h3>
+            <p class="text-sm text-shade-text-secondary">{{ story.time }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</div>
