@@ -1,4 +1,3 @@
-
 import { Injectable, signal, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserProfile } from '../models/user.model';
@@ -96,7 +95,6 @@ export class AuthService {
         this.currentUserProfile.set(doc.data() as UserProfile);
       } else {
         console.log('No user profile found in Firestore.');
-        // This case might happen for users created before profile collection was added
       }
     } catch (error) {
       console.error("Failed to load user profile:", error);
@@ -105,7 +103,10 @@ export class AuthService {
 
   async updateUserProfile(profileData: Partial<UserProfile>): Promise<void> {
     const user = this.currentUser();
-    if (!user) throw new Error("User not logged in.");
+    if (!user) {
+        console.error("Update failed: User not logged in.");
+        throw new Error("User not logged in.");
+    }
 
     this.isLoading.set(true);
     try {
@@ -123,9 +124,11 @@ export class AuthService {
         await user.updateProfile(authProfileUpdates);
       }
       
-      await this.loadUserProfile(user.uid); // Reload profile
+      await this.loadUserProfile(user.uid);
     } catch (error) {
-      console.error("Failed to update profile:", error);
+      // !! MUDANÇA IMPORTANTE AQUI !!
+      // Isso irá nos mostrar o código de erro exato do Firebase.
+      console.error("DETAILED FIREBASE ERROR:", error); 
       throw error;
     } finally {
       this.isLoading.set(false);
