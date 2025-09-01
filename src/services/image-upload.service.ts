@@ -7,7 +7,8 @@ import { Observable, map } from 'rxjs';
 })
 export class ImageUploadService {
   private http = inject(HttpClient);
-  private apiKey = 'f3f55152104056eb69919a4da8d873cb';
+  // Chave de API atualizada
+  private apiKey = '0abbcfb0827a1b3373c121728b7bdb05';
 
   uploadImage(file: File): Observable<string> {
     const formData = new FormData();
